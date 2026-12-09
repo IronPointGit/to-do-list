@@ -7,6 +7,9 @@ class Task {
         this.completed = false;
     }
 
+    toggleCompleted() {
+        this.completed = !this.completed;
+    }
 };
 
 export default Task;
