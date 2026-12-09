@@ -7,9 +7,6 @@ class Task {
         this.completed = false;
     }
 
-    getName() {
-        return this.name;
-    }
 };
 
 export default Task;
