@@ -17,7 +17,7 @@ header {
     font-size: 24px;
 }
 
-header button {
+button {
     padding: 10px;
     color: white;
     background-color: black;
@@ -27,7 +27,7 @@ header button {
     
 }
 
-header button:hover {
+button:hover {
     color: black;
     background-color: white;
     border: 3px solid black;
@@ -73,4 +73,39 @@ header button:hover {
 .taskCard .completed {
     width: 30px;
     height: 30px;
+}
+
+#formDialog {
+    margin: 20px;
+    padding: 100px;
+    width: fit-content;
+    justify-self: center;
+    align-self: center;
+    border-radius: 10px;
+
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 24px;
+    width: 200px;
+    text-align: center;
+}
+form input {
+    height: 20px;
+}
+
+form button {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 50%;
+    padding: 2px;
+    font-size: 24px;
+    padding: 20px;
+    
 }
