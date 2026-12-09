@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <script type="module" src="index.mjs"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Task List</h1>
+        <button id="newTaskBtn">New Task <span>+</span></button>
+    </header>
+    <div class="container">
+        
+    </div>
+    <dialog id="formDialog">
+            <form method="dialog">
+                <label for="name">Task Name:</label>
+                <input type="text" name="name" id="name" required />
+
+                <label for="description">Description:</label>
+                <textarea type="text" name="description" id="description" 
+                rows="3" minlength="10" maxlength="100"></textarea>
+
+                <label for="dueDate">Date due:</label>
+                <input type="date" name="dueDate" id="dueDate" required/>
+
+                <label for="priority">Priority level:</label>
+                <select name="priority" id="priority" required>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button type="submit">Save</button>
+                <button type="button" id="closeBtn">Cancel</button>
+            </form>
+        </dialog>
+</body>
+</html>
