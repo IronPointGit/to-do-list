@@ -1,3 +1,5 @@
+import {format, parseISO} from 'date-fns';
+
 export function bindNewTaskListBtn(onAddTaskList) {
     const newTaskListBtn = document.getElementById('newTaskListBtn');
 
@@ -56,7 +58,18 @@ export function populateTasks(tasks, onRemoveTask, onToggleTask) {
 
         let taskName = document.createElement('h2');
         taskName.textContent = task.name;
-        newDiv.append(checkbox, taskName, removeBtn);
+        let taskPriority = document.createElement('p');
+        taskPriority.textContent = task.priority
+        let taskDate = document.createElement('span');
+        if(task.dueDate) {
+            const parsedDate = parseISO(task.dueDate);
+            taskDate.textContent = format(parsedDate, 'MMM d, yyyy')
+        } else {
+            taskDate.textContent = 'No due date'
+        }
+        
+        newDiv.append(checkbox, taskName, removeBtn, taskPriority);
+        newDiv.appendChild(taskDate);
         container.appendChild(newDiv);
     }};
 
