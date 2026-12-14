@@ -3,9 +3,10 @@ import Task from "./task.js"
 
 
 class TaskList {
-    constructor(name) {
+    constructor(name, tasks = [], id = crypto.randomUUID()) {
         this.name = name;
-        this.tasks = [];
+        this.tasks = tasks.map(t => Object.assign(new Task(), t));
+        this.id =crypto.randomUUID();
     }
 
     getTask(task) {

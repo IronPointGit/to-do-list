@@ -11,7 +11,6 @@ export function bindNewTaskListBtn(onAddTaskList) {
 
 
 export function populateTaskLists(taskLists, onSelectList) {
-    console.log(taskLists);
     const lists = document.querySelector('#lists');
     lists.textContent = "";
     taskLists.forEach(list => {
@@ -19,10 +18,11 @@ export function populateTaskLists(taskLists, onSelectList) {
         div.textContent = list.name;
         div.addEventListener('click', () => {onSelectList(list)});
         lists.append(div);
+
     })
 };
 
-export function populateTasks(tasks, onRemoveTask) {
+export function populateTasks(tasks, onRemoveTask, onToggleTask) {
     const container = document.querySelector('.container');
     container.textContent = ""; 
     for(const task of tasks) {
@@ -40,15 +40,9 @@ export function populateTasks(tasks, onRemoveTask) {
         label.htmlFor = `completed-${task.name}`
         label.textContent = 'Completed:';
 
-        checkbox.addEventListener('change', (event) => {
-                if(event.target.checked) {
-                    task.toggleCompleted();
-                    console.log(task.completed);
-                }
-                else {
-                    task.toggleCompleted();
-                    console.log(task.completed);
-                }
+        checkbox.addEventListener('change', () => {
+                task.toggleCompleted();
+                if(onToggleTask) onToggleTask();
         });
 
                 const removeBtn = document.createElement('button');

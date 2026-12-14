@@ -1,47 +1,50 @@
-import TaskLists from "./tasklists.js";
+import {addTaskToList, getTaskLists, addTaskList, removeTaskFromList, saveTaskLists} from "./tasklists.js";
 import {populateTaskLists, bindNewTaskListBtn, populateTasks} from './displayController.js';
 import {initTaskForm} from "./taskForm.js";
 
-const taskListsManager = new TaskLists();
-taskListsManager.addTaskList("Default");
-let activeList = taskListsManager.taskLists[0];
+const taskListsManager = getTaskLists();
 
-console.log(taskListsManager.taskLists);
-
+let activeList = taskListsManager[0]
 renderActiveTasks();
 
 
 bindNewTaskListBtn((listName) => {
-    taskListsManager.addTaskList(listName);
-    activeList = taskListsManager.taskLists.at(-1);
-    populateTasks(activeList.getTasks());
-    populateTaskLists(taskListsManager.taskLists, (selectedList) => {
+    addTaskList(listName);
+    activeList = taskListsManager[0];
+    populateTaskLists(getTaskLists(), (selectedList) => {
         activeList = selectedList
         renderActiveTasks();
     });
+
 })
 
 
 initTaskForm((taskData) => {
     if(!activeList) return;
-    activeList.addTask(taskData.name, taskData.description, taskData.dueDate, taskData.priority);
+    addTaskToList(activeList.id, taskData);
     renderActiveTasks();
 });
 
 function renderActiveTasks() {
+    if(!activeList) {
+        return;
+    };
     populateTasks(activeList.getTasks(), (taskToRemove) => {
-        activeList.removeTask(taskToRemove);
+       removeTaskFromList(activeList.id, taskToRemove);
         renderActiveTasks();
+    }, 
+    () => {
+        saveTaskLists();
     });
 }
 
-
-
-
+populateTaskLists(getTaskLists(), (selectedList) => {
+        activeList = selectedList
+        renderActiveTasks();
+    });
 
 
     
-
 
 
 
